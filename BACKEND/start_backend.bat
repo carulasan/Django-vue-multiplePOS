@@ -1,0 +1,1 @@
+env\scripts\activate && python manage.py runserver 192.168.100.106:4000

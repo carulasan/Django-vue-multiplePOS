@@ -1,0 +1,13 @@
+dj-database-url==0.5.0
+Django==2.1.2
+django-cors-headers==3.3.0
+django-heroku==0.3.1
+psycopg2==2.8.5
+python-http-client==3.2.7
+pytz==2020.1
+sendgrid==6.3.1
+whitenoise==5.1.0
+gunicorn
+django-heroku
+env\scripts\activate
+python manage.py runserver 192.168.100.106:4000
