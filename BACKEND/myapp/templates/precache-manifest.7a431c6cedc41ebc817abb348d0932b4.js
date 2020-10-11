@@ -1,6 +1,6 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
-    "revision": "a7911cd37b43891e1433981ab8d7014f",
+    "revision": "458b561b8d35a0c2aaa5d965b5188067",
     "url": "/index.html"
   },
   {
@@ -12,11 +12,11 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/robots.txt"
   },
   {
-    "revision": "fb0a3dbb488c8ea67dab",
+    "revision": "daef5bf316fb88cab3a2",
     "url": "/static/css/app.07673c32.css"
   },
   {
-    "revision": "60656894e5cd8731526e",
+    "revision": "7b6e806dfccc5526ad01",
     "url": "/static/css/chunk-vendors.063f9769.css"
   },
   {
@@ -124,11 +124,11 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/static/fonts/oPWQ_lt5nv4pWNJpghLP75WiFR4kLh3kvmvX.bbf2ecf7.woff"
   },
   {
-    "revision": "fb0a3dbb488c8ea67dab",
-    "url": "/static/js/app.98d25e08.js"
+    "revision": "daef5bf316fb88cab3a2",
+    "url": "/static/js/app.2f5d636e.js"
   },
   {
-    "revision": "60656894e5cd8731526e",
-    "url": "/static/js/chunk-vendors.7e3aae51.js"
+    "revision": "7b6e806dfccc5526ad01",
+    "url": "/static/js/chunk-vendors.ee4931c7.js"
   }
 ]);

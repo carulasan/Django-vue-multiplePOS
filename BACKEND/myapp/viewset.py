@@ -75,7 +75,7 @@ class FileImage_viewsets(viewsets.ModelViewSet):
 from myapp.serializer import Supplies_serializer
 from myapp.models import Supplies
 class Supplies_viewsets(viewsets.ModelViewSet):
-        # permission_classes = (IsAuthenticated,)
+        permission_classes = (IsAuthenticated,)
         queryset = Supplies.objects.all() 
         serializer_class = Supplies_serializer
 
@@ -83,7 +83,7 @@ class Supplies_viewsets(viewsets.ModelViewSet):
 from myapp.serializer import SuppliesItems_serializer
 from myapp.models import SuppliesItems
 class SuppliesItems_viewsets(viewsets.ModelViewSet):
-        # permission_classes = (IsAuthenticated,)
+        permission_classes = (IsAuthenticated,)
         queryset = SuppliesItems.objects.all() 
         serializer_class = SuppliesItems_serializer
 
@@ -92,7 +92,7 @@ class SuppliesItems_viewsets(viewsets.ModelViewSet):
 from myapp.serializer import Expenses_serializer
 from myapp.models import Expenses
 class Expenses_viewsets(viewsets.ModelViewSet):
-        # permission_classes = (IsAuthenticated,)
+        permission_classes = (IsAuthenticated,)
         queryset = Expenses.objects.all() 
         serializer_class = Expenses_serializer
 
@@ -101,7 +101,7 @@ class Expenses_viewsets(viewsets.ModelViewSet):
 from myapp.serializer import ExpensesItems_serializer
 from myapp.models import ExpensesItems
 class ExpensesItems_viewsets(viewsets.ModelViewSet):
-        # permission_classes = (IsAuthenticated,)
+        permission_classes = (IsAuthenticated,)
         queryset = ExpensesItems.objects.all() 
         serializer_class = ExpensesItems_serializer
 
@@ -111,7 +111,7 @@ class ExpensesItems_viewsets(viewsets.ModelViewSet):
 from myapp.serializer import SupplierInformation_serializer
 from myapp.models import SupplierInformation
 class SupplierInformation_viewsets(viewsets.ModelViewSet):
-        # permission_classes = (IsAuthenticated,)
+        permission_classes = (IsAuthenticated,)
         queryset = SupplierInformation.objects.all() 
         serializer_class = SupplierInformation_serializer
 
@@ -120,7 +120,7 @@ class SupplierInformation_viewsets(viewsets.ModelViewSet):
 from myapp.serializer import SupplierProducts_serializer
 from myapp.models import SupplierProducts
 class SupplierProducts_viewsets(viewsets.ModelViewSet):
-        # permission_classes = (IsAuthenticated,)
+        permission_classes = (IsAuthenticated,)
         queryset = SupplierProducts.objects.all() 
         serializer_class = SupplierProducts_serializer
 
@@ -137,14 +137,14 @@ class ExpenseKeyword_viewsets(viewsets.ModelViewSet):
 from myapp.serializer import CompanyInformation_serializer
 from myapp.models import CompanyInformation
 class CompanyInformation_viewsets(viewsets.ModelViewSet):
-        permission_classes = (IsAuthenticated,)
+        # permission_classes = (IsAuthenticated,)
         queryset = CompanyInformation.objects.all() 
         serializer_class = CompanyInformation_serializer
 
 from myapp.serializer import AccessLevel_serializer
 from myapp.models import AccessLevel
 class AccessLevel_viewsets(viewsets.ModelViewSet):  
-        # permission_classes = (IsAuthenticated,)    
+        permission_classes = (IsAuthenticated,)    
         queryset = AccessLevel.objects.all() 
         serializer_class = AccessLevel_serializer
 
@@ -153,7 +153,7 @@ class AccessLevel_viewsets(viewsets.ModelViewSet):
 from myapp.serializer import userLogs_serializer
 from myapp.models import userLogs
 class userLogs_viewsets(viewsets.ModelViewSet):  
-        # permission_classes = (IsAuthenticated,)    
+        permission_classes = (IsAuthenticated,)    
         queryset = userLogs.objects.all().order_by('-id')
         serializer_class = userLogs_serializer
 
