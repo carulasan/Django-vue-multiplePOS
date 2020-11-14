@@ -208,7 +208,9 @@ export default {
     ]),
     ...mapMutations([
             'mutate_logout', //also supports payload `this.nameOfMutation(amount)` 
+           
           ]),
+          
     event_logout(){
       
       
@@ -450,6 +452,7 @@ export default {
     //   this.right = false;
    
     // }, 60000);
+   
   },
 };
 </script>

@@ -96,6 +96,10 @@
                                             </template>
                                         <template v-slot:body="props">
                                             <q-tr :props="props" style="cursor :pointer ;">
+                                                  <q-td  key="id" :props="props">
+                                                        <q-btn color="grey" v-if="access_delete == true" rounded flat icon="delete"  @click="delete_expense(props.row.id)" />
+                                                        
+                                                </q-td> 
                                                 <q-td key="productName" :props="props">
                                                         {{ props.row.productName }}
                                                 </q-td> 
@@ -204,9 +208,9 @@
 </template>
 <script>
 
-import { mapGetters } from 'vuex'
+import { mapActions, mapGetters, mapState } from 'vuex'
 
-
+import axios from 'axios' 
 
 
 
@@ -216,9 +220,11 @@ export default {
     computed : {
          ...mapGetters([
             'get_supplierInformation_information',
-            'get_supplier_today'
+            'get_supplier_today',
+            'getters_instance_access_level'
             
         ]),
+        ...mapState(['global_hostname','config']),
         computed_total_expense(){
             var total = 0
             this.expenseTotal.forEach((el) =>{
@@ -231,6 +237,7 @@ export default {
 
     data () {
         return {
+            access_delete : false,
             date_start : '',
             date_end : '',
             expenseTotal : [],
@@ -238,6 +245,11 @@ export default {
             filter : '',
             selected : [],
             column: [
+                 { 
+
+                 name: "id", label: "Action", field: "id" ,sortable: true,  align: "right"
+                    
+                },
                  { 
 
                  name: "productName", label: "ProductName", field: "productName" ,sortable: true,  align: "right"
@@ -292,7 +304,54 @@ export default {
                 popupWin.document.close();
                 }
         },
-        
+        ...mapActions(['action_get_supplies','action_get_suppliesItems']),
+         delete_expense(id){
+
+            this.$q.dialog({
+                title: 'Confirm',
+                message: 'Would you like to Delete this record?',
+                cancel: true,
+                persistent: true
+                }).onOk( async () => {
+                        
+                await axios.delete(`${this.global_hostname}/api/SupplyItems/${id}/`,this.config)
+               
+                    this.$q.notify({ //put dollor sign(q)
+                       message: `Successfully Deleted!`,
+                       timeout: 3000, // in milliseconds; 0 means no timeout
+                      color: 'green',
+                      textColor: 'white', // if default 'white' doesn't fit
+                      icon: 'check', //or  avatar: 'statics/boy-avatar.png',
+                      position: 'top-right', // 'top', 'left', 'bottom-left' etc.
+                    })
+
+                        
+               
+                 this.$q.loading.show()
+                   await this.action_get_supplies()
+                   
+                      await  this.action_get_suppliesItems()
+                        setTimeout(() => {
+                                if (this.date_start.length > 0 && this.date_end.length > 0) {
+                                    this.search_by_date(this.date_start,this.date_end)
+                            }
+               
+                    
+                     
+                     this.$q.loading.hide()
+                 }, 1000);
+
+            
+             
+               
+          }).onOk(() => {
+           }).onCancel(() => {
+           }).onDismiss(() => {
+        })
+
+
+
+        },
 
             view_all(){
                 this.data = this.get_supplierInformation_information
@@ -361,6 +420,13 @@ export default {
     },
     mounted (){
         this.data = this.get_supplierInformation_information
+         var access = this.getters_instance_access_level
+        var report = access.filter((el) => ( el.title == 'Reports'))
+         
+          console.log(report)
+        setTimeout(() => {
+          this.access_delete = report[0].accessLevel.delete
+        }, 2000);
     },
 }
 </script>

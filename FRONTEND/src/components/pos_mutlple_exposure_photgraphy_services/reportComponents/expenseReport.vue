@@ -26,7 +26,7 @@
               <q-bar style="position : sticky" dark class="bg-secondary text-white">
                   <q-btn dense flat round icon="close"   v-close-popup color="white" />
                   <div class="col text-center text-weight-bold">
-                          Expense Report
+                          Expense Report 
                   </div>
               </q-bar>
               <div class="row">
@@ -54,7 +54,7 @@
                             
                             
                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center;padding:10px; font-size : 20px">
-                                Expense Item
+                                Expense Item 
                            </div> 
                         
                         
@@ -106,6 +106,9 @@
                                             </template>
                                         <template v-slot:body="props">
                                             <q-tr :props="props" style="cursor :pointer ;">
+                                                <q-td  key="id" :props="props">
+                                                        <q-btn color="grey" v-if="access_delete == true" rounded flat icon="delete"  @click="delete_expense(props.row.id)" />
+                                                </q-td> 
                                                 <q-td key="description" :props="props">
                                                         {{ props.row.description }}
                                                 </q-td> 
@@ -203,8 +206,8 @@
 </template>
 <script>
 
-import { mapGetters } from 'vuex'
-
+import { mapGetters,mapActions,mapState } from 'vuex'
+import axios from 'axios'
 
 
 
@@ -215,8 +218,10 @@ export default {
     computed : {
          ...mapGetters([
             'get_expense_information',
-            'get_expense_information_todays_expense'
+            'get_expense_information_todays_expense',
+            'getters_instance_access_level'
         ]),
+        ...mapState(['global_hostname','config']),
         computed_total_expense(){
             var total = 0
             this.expenseTotal.forEach((el) =>{
@@ -228,6 +233,7 @@ export default {
 
     data () {
         return {
+            access_delete : false,
             date_start : '',
             date_end : '',
             expenseTotal : [],
@@ -235,6 +241,11 @@ export default {
             filter : '',
             selected : [],
             column: [
+                  { 
+
+                 name: "id",  label: "Action", field: "id" ,sortable: true,  align: "right"
+                
+                },
                  { 
 
                  name: "description", label: "Description", field: "description" ,sortable: true,  align: "right"
@@ -273,6 +284,54 @@ export default {
 
     },
     methods : {
+        ...mapActions(['action_get_expenses']),
+        delete_expense(id){
+
+            this.$q.dialog({
+                title: 'Confirm',
+                message: 'Would you like to Delete this record?',
+                cancel: true,
+                persistent: true
+                }).onOk( async () => {
+                        
+                await axios.delete(`${this.global_hostname}/api/ExpensesItems/${id}/`,this.config)
+               
+                    this.$q.notify({ //put dollor sign(q)
+                       message: `Successfully Deleted!`,
+                       timeout: 3000, // in milliseconds; 0 means no timeout
+                      color: 'green',
+                      textColor: 'white', // if default 'white' doesn't fit
+                      icon: 'check', //or  avatar: 'statics/boy-avatar.png',
+                      position: 'top-right', // 'top', 'left', 'bottom-left' etc.
+                    })
+
+                        
+               
+                 this.$q.loading.show()
+                 
+                   
+                      await  this.action_get_expenses()
+                        setTimeout(() => {
+                                if (this.date_start.length > 0 && this.date_end.length > 0) {
+                                    this.search_by_date(this.date_start,this.date_end)
+                            }
+               
+                    
+                     
+                     this.$q.loading.hide()
+                 }, 1000);
+
+            
+             
+               
+          }).onOk(() => {
+           }).onCancel(() => {
+           }).onDismiss(() => {
+        })
+
+
+
+        },
          printSummary(){
             popup()
                 function popup() {
@@ -350,6 +409,14 @@ export default {
     },
     mounted (){
         this.data = this.get_expense_information
+      
+          var access = this.getters_instance_access_level
+        var report = access.filter((el) => ( el.title == 'Reports'))
+         
+          console.log(report)
+        setTimeout(() => {
+          this.access_delete = report[0].accessLevel.delete
+        }, 2000);
 
     },
 }

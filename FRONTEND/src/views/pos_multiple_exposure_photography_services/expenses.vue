@@ -354,8 +354,8 @@ export default {
                         this.dialog_preparedby = false
                         this.dialog_item_expenses = false
 
-
-                    return
+   this.$q.loading.hide()
+                    
                 }
                 var payload = {
                     "preparedBy": `${this.global_hostname}/api/ExpensesInstance/${id}/`,

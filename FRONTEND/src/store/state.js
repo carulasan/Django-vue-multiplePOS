@@ -1,7 +1,7 @@
 const state  = {
        
         customer_subtotal_order : 0,
- global_hostname: 'http://127.0.0.1:8000',
+        global_hostname: '',
        // global_hostname: 'http://192.168.100.107:4000',
         instance : [{url : '',is_superuser : false}],
         token : {

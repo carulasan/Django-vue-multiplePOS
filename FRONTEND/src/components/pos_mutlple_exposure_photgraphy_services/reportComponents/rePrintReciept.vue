@@ -78,13 +78,14 @@
 
                  <!-- delete_function -->
                 <q-td key="id" :props="props">
-                   <!-- <q-btn
+                   <q-btn
+                    v-if="access_delete == true"
                     color="grey"
                     flat
                     icon="delete"
                     size="sm"
                     @click="event_delete_record(props.row.id)"
-                  /> -->
+                  />
                    <q-btn
                     color="secondary"
                     flat
@@ -122,7 +123,7 @@
                </div>
             </div>
           
-
+         
 
             <q-dialog v-model="dialog_view_report" persistent>
         <q-card >
@@ -152,10 +153,10 @@ import { mapState } from 'vuex';
 
 import printableReportOrdder from "../print_report_order.vue";
 import printableReportOrdderDialog from "../printable_report_order_for_dialog.vue";
-import { mapMutations } from 'vuex';
+import { mapMutations,mapActions ,mapGetters } from 'vuex';
 
 
-
+import axios from 'axios'
 
 export default {
     name: "Home",
@@ -166,7 +167,10 @@ export default {
     computed: {
         ...mapState([
             'orderList_filtered_start_end_date_reprint',
+            'config',
+            'global_hostname'
         ]),
+        ...mapGetters(['getters_instance_access_level']),
 
      get_earned_start_end_date(){
       var count = 0
@@ -176,9 +180,21 @@ export default {
     return count
     },
     },
+    mounted (){
+        var access = this.getters_instance_access_level
+        var report = access.filter((el) => ( el.title == 'Reports'))
+         
+          console.log(report)
+        setTimeout(() => {
+          this.access_delete = report[0].accessLevel.delete
+        }, 2000);
+
+    },
     data() {
         return {
+          access_delete : false,
           filter : '',
+
           dialog_view_report : false,
           date_start : '',
           date_end : '',
@@ -241,7 +257,47 @@ export default {
       'mutate_print_order', //also supports payload `this.nameOfMutation(amount)` 
       'mutate_set_start_end_date_reprint'
     ]),
+    ...mapActions(['action_get_customer']),
+      event_delete_record(id){
       
+        this.$q.dialog({
+          title: 'Confirm',
+          message: 'Would you like to Delete this record?',
+          cancel: true,
+          persistent: true
+          }).onOk( async () => {
+                 
+              await axios.delete(`${this.global_hostname}/api/customer/${id}/`,this.config)
+               
+                    this.$q.notify({ //put dollor sign(q)
+                       message: `Successfully Deleted!`,
+                       timeout: 3000, // in milliseconds; 0 means no timeout
+                      color: 'green',
+                      textColor: 'white', // if default 'white' doesn't fit
+                      icon: 'check', //or  avatar: 'statics/boy-avatar.png',
+                      position: 'top-right', // 'top', 'left', 'bottom-left' etc.
+                    })
+
+               
+                 this.$q.loading.show()
+                  await this.action_get_customer()
+                 setTimeout(() => {
+                  
+                     setTimeout(() => {
+                        this.event_display_order_start_end()
+                    }, 2000);
+                    
+                 }, 1000);
+
+            
+             
+               
+          }).onOk(() => {
+           }).onCancel(() => {
+           }).onDismiss(() => {
+        })
+        
+      },
     event_print(){
       
   popup_print_report_order()

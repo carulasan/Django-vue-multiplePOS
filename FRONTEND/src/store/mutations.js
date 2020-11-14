@@ -240,6 +240,10 @@ const mutations = {
     mutate_user_log(state,payload){
       state.userLogList = payload
     },
+    mutate_backend_hostname (state,payload){
+        
+        state.global_hostname = payload
+    },
     
     
 
