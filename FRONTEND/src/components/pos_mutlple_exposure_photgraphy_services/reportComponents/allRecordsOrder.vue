@@ -12,9 +12,7 @@
                     <template v-slot:body="props">
                         
                         <q-tr :props="props" style="cursor :pointer ;">
-                              <q-td key="id" :props="props">
-                                    {{ props.row.id }}
-                            </q-td> 
+                            
                             <q-td key="product" :props="props">
                                     {{ props.row.product }}
                             </q-td> 
@@ -53,7 +51,7 @@ export default {
     data() {
         return {
            allrecord_column: [
-                { name: "id", label: "ID", field: "id" ,sortable: true,  align: "left"},
+              
                     { name: "product", label: "Product", field: "product" ,sortable: true,  align: "left"},
                     { name: "price", label: "Price", field: "price" ,sortable: true,  align: "right"},
                     { name: "quantity", label: "Quantity", field: "quantity" ,sortable: true,  align: "right"},

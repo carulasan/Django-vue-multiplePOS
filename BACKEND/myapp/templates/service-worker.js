@@ -14,7 +14,7 @@
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/4.3.1/workbox-sw.js");
 
 importScripts(
-  "/precache-manifest.7a431c6cedc41ebc817abb348d0932b4.js"
+  "/precache-manifest.cc6a4a58bc3edace7fb3e8a3832ad317.js"
 );
 
 workbox.core.setCacheNameDetails({prefix: "quasar_vue"});

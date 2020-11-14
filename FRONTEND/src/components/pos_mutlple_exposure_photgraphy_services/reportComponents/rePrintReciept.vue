@@ -103,9 +103,7 @@
                 </q-td>
 
               
-                <q-td key="id" :props="props">
-                  {{ props.row.id }}
-                </q-td>
+               
                 <q-td key="totalAmountOrder" :props="props">
                   <q-badge color="secondary">&#8369; {{ props.row.totalAmountOrder }}</q-badge>
                 </q-td>
@@ -200,7 +198,7 @@ export default {
           date_end : '',
             columns_reports_all: [
             { name: "id", label: "Action", field: "id" },
-             { name: "id", label: "ID", field: "id" },
+            
 
         {
           name: "totalAmountOrder",
@@ -225,8 +223,7 @@ export default {
       ],
       columns_reports: [
         { name: "id", label: "Action", field: "id" },
-         { name: "id", label: "ID", field: "id" },
-
+         
         
         {
           name: "totalAmountOrder",
