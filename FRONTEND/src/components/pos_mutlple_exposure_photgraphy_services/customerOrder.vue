@@ -235,8 +235,8 @@ export default {
       'action_get_orders', //also supports payload `this.nameOfAction(amount)` 
     ]),
 
-    save_orders_loops(payload){
-        axios.post(`${this.global_hostname}/api/orders/`,payload,this.config)
+   async save_orders_loops(payload){
+       await  axios.post(`${this.global_hostname}/api/orders/`,payload,this.config)
         .then(res => {
           console.log(res)
         })
@@ -244,12 +244,11 @@ export default {
           console.error(err); 
         })
     },
-    save_orders(instance_id){
+    async save_orders(instance_id){
           var order_object = this.customerOrder
           for (let index = 0; index < order_object.length; index++) {
             const element = order_object[index];
-            console.log('loop object')
-            console.log(element)
+            
             var payload = {
                 "customerOrder": `${this.global_hostname}/api/customer/${instance_id}/`,
               "product": element.productName,
@@ -258,19 +257,19 @@ export default {
               "totalAmmount": parseFloat(element.totalAmmount),
 
             }
-            this.save_orders_loops(payload)
+          await  this.save_orders_loops(payload)
             if (index == order_object.length - 1) {
                 
-                          this.action_get_customer()
-    this.action_getCategory();
-    this.action_getProduct();
-    this.action_getImages();
-    this.action_get_orders()
-    this.action_get_expenses()
-     this.action_get_expenses_items()
-      this.action_get_supplies()
-      this.action_get_suppliesItems()
-    this.mutate_clear_order()
+                      await     this.action_get_customer()
+    await this.action_getCategory();
+   await  this.action_getProduct();
+    await this.action_getImages();
+    await this.action_get_orders()
+    await this.action_get_expenses()
+    await  this.action_get_expenses_items()
+     await this.action_get_supplies()
+     await  this.action_get_suppliesItems()
+    await this.mutate_clear_order()
 
                 this.$q.notify({ //put dollor sign(q)
                    message: `Successfully Save!`,
@@ -286,7 +285,7 @@ export default {
            
 
                   this.dialog_print_reciept = true
-     
+                this.$q.loading.hide()
 
                 
             }
@@ -303,7 +302,7 @@ export default {
             cancel: true,
          
             persistent: true
-            }).onOk(() => {
+            }).onOk( async () => {
              
               this.$q.loading.show({'message' : 'Please Wait...'})
             
@@ -326,15 +325,15 @@ export default {
                  "userInstance": `${this.global_hostname}/api/user/${this.instance[0].id}/`,
               "description": `${this.instance[0].first_name} saved customer order has total ammount of ${ this.customer_subtotal_order} Pesos.`,
                }
-              this.actions_save_user_log(create_logs)
+             await  this.actions_save_user_log(create_logs)
 
-                axios.post(`${this.global_hostname}/api/customer/`,payload,this.config)
-                .then(res => {
+                await  axios.post(`${this.global_hostname}/api/customer/`,payload,this.config)
+                .then(async (res) => {
                   console.log(res)
                    
-                   this.mutate_reciept_information({'reciept_id' :res.data.id,'global_preparedby' : this.instance[0].first_name, 'customerOrder' :  this.customerOrder})
-                    this.$q.loading.hide()
-                    this.save_orders(res.data.id)
+                   await this.mutate_reciept_information({'reciept_id' :res.data.id,'global_preparedby' : this.instance[0].first_name, 'customerOrder' :  this.customerOrder})
+                    
+                    await this.save_orders(res.data.id)
                 })
                 .catch(err => {
                   console.error(err); 
@@ -361,10 +360,10 @@ export default {
 
       this.mutate_subtotal();
     },
-    remove_item(index) {
-      this.customerOrder.splice(index, 1);
+    async remove_item(index) {
+     await this.customerOrder.splice(index, 1);
 
-      this.mutate_subtotal();
+       this.mutate_subtotal();
     },
   },
 

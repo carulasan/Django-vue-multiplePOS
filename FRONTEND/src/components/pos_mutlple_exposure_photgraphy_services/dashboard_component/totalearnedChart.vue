@@ -216,10 +216,10 @@ export default {
                 }
             }
     },
-    mounted () {
+ async mounted () {
         
-    var yearstart =  parseInt(new Date(this.getters_getOrderByYears[0].date_created).getFullYear())
-     var yearend =  parseInt(new Date(this.getters_getOrderByYears[this.getters_getOrderByYears.length-1].date_created).getFullYear())
+    var yearstart =  await parseInt(new Date(this.getters_getOrderByYears[0].date_created).getFullYear())
+     var yearend =  await parseInt(new Date(this.getters_getOrderByYears[this.getters_getOrderByYears.length-1].date_created).getFullYear())
     
      var years = []
      //getyears

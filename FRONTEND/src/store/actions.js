@@ -6,8 +6,8 @@ import { Loading,Notify } from 'quasar'
 
 
 const actions = {
-  action_refresh_token({commit}){
-    axios.post(`${this.state.global_hostname}/api/refresh/`,{
+ async  action_refresh_token({commit}){
+    await  axios.post(`${this.state.global_hostname}/api/refresh/`,{
       refresh : `${this.state.token.refresh}`
     })
     .then(res => {
@@ -25,11 +25,11 @@ const actions = {
     })
 
   }, 
-  get_users({commit},){
+  async get_users({commit},){
          
           
     
-    axios.get(`${this.state.global_hostname}/api/user/`, this.state.config )
+   await axios.get(`${this.state.global_hostname}/api/user/`, this.state.config )
     .then(res => {
         console.log(res)
       
@@ -68,11 +68,11 @@ const actions = {
 
   
 // }, 
-  action_login_get_id({commit,},payload){
+ async  action_login_get_id({commit,},payload){
         var formdata = new FormData()
         formdata.append('username',payload.username)
         formdata.append('password', payload.password)
-        axios.post(`${this.state.global_hostname}/user_login/`,formdata)
+     await   axios.post(`${this.state.global_hostname}/user_login/`,formdata)
         .then(res => {
           console.log(res)
           commit('mutate_user_by_id',res.data.data)
@@ -83,9 +83,9 @@ const actions = {
         })
 
   },
-  actions_login({commit,dispatch},payload){
+ async actions_login({commit,dispatch},payload){
 
-    axios.post(`${this.state.global_hostname}/api/token/`,payload, this.state.config )
+    await axios.post(`${this.state.global_hostname}/api/token/`,payload, this.state.config )
     .then(res => {
      
         if (res.status == 200) {
@@ -133,9 +133,9 @@ const actions = {
     action_view_products({ commit }, payload) {
         commit('mutate_view_product', payload)
       },
-      action_getProduct({ commit },) {
+      async  action_getProduct({ commit },) {
     
-        axios.get(`${this.state.global_hostname}/api/Product/`,  this.state.config )
+         await axios.get(`${this.state.global_hostname}/api/Product/`,  this.state.config )
           .then(res => {
     
             commit('mutate_product', res.data)
@@ -146,10 +146,10 @@ const actions = {
     
       },
     
-      action_getCategory({ commit }, ) {
+    async   action_getCategory({ commit }, ) {
     
     
-        axios.get(`${this.state.global_hostname}/api/ProductCategory/`,  this.state.config )
+       await  axios.get(`${this.state.global_hostname}/api/ProductCategory/`,  this.state.config )
           .then(res => {
     
             commit('mutate_category', res.data)
@@ -160,10 +160,10 @@ const actions = {
     
       },
   
-      action_getImages({ commit ,dispatch }, ) {
+     async  action_getImages({ commit ,dispatch }, ) {
         
     
-        axios.get(`${this.state.global_hostname}/api/FilesImages/`,  this.state.config )
+       await  axios.get(`${this.state.global_hostname}/api/FilesImages/`,  this.state.config )
           .then(res => {
             
             console.log('images')
@@ -176,8 +176,8 @@ const actions = {
           })
     
       },
-      action_get_orders({commit},){
-        axios.get(`${this.state.global_hostname}/api/orders/`,  this.state.config )
+      async action_get_orders({commit},){
+      await  axios.get(`${this.state.global_hostname}/api/orders/`,  this.state.config )
         .then(res => {
           commit('mutate_orders',res.data)
         })
@@ -186,8 +186,8 @@ const actions = {
         })
         
       },
-      action_get_expenses({commit,dispatch},){
-        axios.get(`${this.state.global_hostname}/api/ExpensesInstance/`,  this.state.config  )
+     async action_get_expenses({commit,dispatch},){
+       await  axios.get(`${this.state.global_hostname}/api/ExpensesInstance/`,  this.state.config  )
         .then(res => {
           commit('mutate_expenses',res.data)
           dispatch('action_get_expenses_items')
@@ -198,8 +198,8 @@ const actions = {
         
       },
 
-      action_get_expenses_items({commit},){
-        axios.get(`${this.state.global_hostname}/api/ExpensesItems/`, this.state.config  )
+     async action_get_expenses_items({commit},){
+       await  axios.get(`${this.state.global_hostname}/api/ExpensesItems/`, this.state.config  )
         .then(res => {
               commit('mutate_expenses_items',res.data)
         })
@@ -208,8 +208,8 @@ const actions = {
         })
         
       },
-      action_get_supplies({commit},){
-        axios.get(`${this.state.global_hostname}/api/Supplies/`,  this.state.config )
+     async action_get_supplies({commit},){
+        await axios.get(`${this.state.global_hostname}/api/Supplies/`,  this.state.config )
         .then(res => {
           commit('mutate_supplies',res.data)
         })
@@ -218,8 +218,8 @@ const actions = {
         })
         
       },
-      action_get_suppliesItems({commit},){
-        axios.get(`${this.state.global_hostname}/api/SupplyItems/`,  this.state.config )
+      async action_get_suppliesItems({commit},){
+       await  axios.get(`${this.state.global_hostname}/api/SupplyItems/`,  this.state.config )
         .then(res => {
           commit('mutate_suppliesItems',res.data)
         })
@@ -229,8 +229,8 @@ const actions = {
         
       },
      
-      action_get_customer_deposit({commit,dispatch},){
-        axios.get(`${this.state.global_hostname}/api/customerDeposit/`, this.state.config)
+     async action_get_customer_deposit({commit,dispatch},){
+      await  axios.get(`${this.state.global_hostname}/api/customerDeposit/`, this.state.config)
         .then(res => {
           commit('mutate_customerDeposit',res.data)
           dispatch('action_get_orders')
@@ -242,8 +242,8 @@ const actions = {
         
       },
 
-      action_get_customer({commit,dispatch},){
-        axios.get(`${this.state.global_hostname}/api/customer/`, this.state.config)
+     async  action_get_customer({commit,dispatch},){
+        await  axios.get(`${this.state.global_hostname}/api/customer/`, this.state.config)
         .then(res => {
           commit('mutate_customer',res.data)
           dispatch('action_get_customer_deposit')
@@ -255,8 +255,8 @@ const actions = {
         
       },
      
-      get_supplier_information({commit},){
-        axios.get(`${this.state.global_hostname}/api/SupplierInformation/`,  this.state.config )
+      async  get_supplier_information({commit},){
+        await axios.get(`${this.state.global_hostname}/api/SupplierInformation/`,  this.state.config )
         .then(res => {
           commit('mutate_supplier_information',res.data)
         })
@@ -265,8 +265,8 @@ const actions = {
         })
         
       },
-      get_supplier_products({commit},){
-        axios.get(`${this.state.global_hostname}/api/SupplierProducts/`,   this.state.config )
+     async  get_supplier_products({commit},){
+       await  axios.get(`${this.state.global_hostname}/api/SupplierProducts/`,   this.state.config )
         .then(res => {
           commit('mutate_supplier_products',res.data)
         })
@@ -275,8 +275,8 @@ const actions = {
         })
         
       },
-      get_expense_keyword({commit},){
-        axios.get(`${this.state.global_hostname}/api/ExpenseKeyword/`,  this.state.config )
+       async get_expense_keyword({commit},){
+        await axios.get(`${this.state.global_hostname}/api/ExpenseKeyword/`,  this.state.config )
         .then(res => {
             console.log(res)
             commit('mutate_expenses_keyword',res.data)
@@ -288,8 +288,8 @@ const actions = {
         })
         
       },
-      get_companyInformation({commit},){
-        axios.get(`${this.state.global_hostname}/api/CompanyInformation/1/`,  this.state.config  ) 
+      async get_companyInformation({commit},){
+        await axios.get(`${this.state.global_hostname}/api/CompanyInformation/1/`,  this.state.config  ) 
         .then(res => {
             console.log(res)
       
@@ -304,8 +304,8 @@ const actions = {
       
          
     
-     actions_get_access_level({commit},){
-        axios.get(`${this.state.global_hostname}/api/AccessLevel/`, this.state.config)
+     async actions_get_access_level({commit},){
+       await  axios.get(`${this.state.global_hostname}/api/AccessLevel/`, this.state.config)
         .then(res => {
             console.log(res)
             commit('mutate_access_level',res.data)  
@@ -318,8 +318,8 @@ const actions = {
       
       },
      
-      actions_get_user_logs({commit},){
-        axios.get(`${this.state.global_hostname}/api/userLogs/`, this.state.config)
+     async actions_get_user_logs({commit},){
+       await  axios.get(`${this.state.global_hostname}/api/userLogs/`, this.state.config)
         .then(res => {
             console.log(res)
            
@@ -333,8 +333,8 @@ const actions = {
 
       
       },
-      actions_save_user_log({dispatch},payload){
-        axios.post(`${this.state.global_hostname}/api/userLogs/`,payload , this.state.config)
+      async actions_save_user_log({dispatch},payload){
+         await axios.post(`${this.state.global_hostname}/api/userLogs/`,payload , this.state.config)
         .then(() => {
            
            

@@ -465,34 +465,34 @@ export default {
       this.selection = false
       this.mutation_clear_supplies()
     },
-      event_change_supplier_name(supplierName){
+     async event_change_supplier_name(supplierName){
         this.selection = true
         var company_name = this.supplierInformationList
         var product = this.supplierProductList
         var company_url= {}
-         company_name.forEach(element => {
+        await  company_name.forEach(element => {
             if (element.companyName  == supplierName) {
               company_url = element
             }
         });
-        var product_info = product.filter((el)=>(el.supplierInformation == company_url.url))
+        var product_info = await product.filter((el)=>(el.supplierInformation == company_url.url))
         var data = []
-        product_info.forEach(element => {
+        await product_info.forEach(element => {
           data.push(element.productName)
         });
         this.option_product_description = data
            
           
       },
-    event_update_supplier_product(info){
+    async event_update_supplier_product(info){
       var payload = {
         "supplierInformation": info.supplierInformation,
         "unitCost":  info.unitPrice ,
         "unit":  info.unit,
         "productName": info.productName,
       }
-      axios.put(`${this.global_hostname}/api/SupplierProducts/${info.id}/`,payload,this.config)
-      .then(res => {
+      await axios.put(`${this.global_hostname}/api/SupplierProducts/${info.id}/`,payload,this.config)
+      .then(async res => {
         console.log(res)
         this.$q.notify({ //put dollor sign(q)
                message: `Successfully Updated!`,
@@ -502,10 +502,10 @@ export default {
               icon: 'check', //or  avatar: 'statics/boy-avatar.png',
               position: 'bottom', // 'top', 'left', 'bottom-left' etc.
             })
-            this.action_get_supplies()
-      this.action_get_suppliesItems()
-        this.get_supplier_information()
-      this.get_supplier_products()
+            await this.action_get_supplies()
+       await  this.action_get_suppliesItems()
+        await this.get_supplier_information()
+      await this.get_supplier_products()
 
       })
       .catch(err => {
@@ -532,13 +532,13 @@ export default {
         message: 'Would you like delete this information?',
         cancel: true,
         persistent: true
-        }).onOk(() => {
+        }).onOk( async () => {
           // alert('You cant delete information by this time')
  
           // /* eslint-disable */  return 
      
-          axios.delete(`${this.global_hostname}/api/SupplierProducts/${id}/`,this.config)
-          .then(res => {
+          await axios.delete(`${this.global_hostname}/api/SupplierProducts/${id}/`,this.config)
+          .then(async  res => {
             console.log(res)
             this.$q.notify({ //put dollor sign(q)
                message: `Successfully Delete!`,
@@ -549,9 +549,9 @@ export default {
               position: 'bottom', // 'top', 'left', 'bottom-left' etc.
             })
 
-              this.action_get_supplies()
-      this.action_get_suppliesItems()
-        this.get_supplier_information()
+              await this.action_get_supplies()
+      await this.action_get_suppliesItems()
+         await this.get_supplier_information()
       this.get_supplier_products()
 
 
@@ -577,7 +577,7 @@ export default {
       
 
     },
-    event_save_products_supplier(productName,unit,unitPrice,id){
+   async  event_save_products_supplier(productName,unit,unitPrice,id){
 
    
       var payload = {
@@ -586,8 +586,8 @@ export default {
         "unit":  unit,
         "productName": productName,
       }
-      axios.post(`${this.global_hostname}/api/SupplierProducts/`,payload,this.config)
-      .then(res => {
+      await axios.post(`${this.global_hostname}/api/SupplierProducts/`,payload,this.config)
+      .then( async res => {
         console.log(res)
         this.$q.notify({ //put dollor sign(q)
            message: `New Product Supplier Successfully Save! `,
@@ -598,9 +598,9 @@ export default {
           position: 'bottom', // 'top', 'left', 'bottom-left' etc.
         })
 
-        this.action_get_supplies()
-      this.action_get_suppliesItems()
-        this.get_supplier_information()
+         await this.action_get_supplies()
+      await this.action_get_suppliesItems()
+       await  this.get_supplier_information()
       this.get_supplier_products()
       
       })
@@ -616,7 +616,7 @@ export default {
         })
       })
     },
-    submit_new_supplier(){
+    async submit_new_supplier(){
       if (this.model_company_name.length <= 0) {
           alert('Company Name must be filled!')
 
@@ -627,8 +627,8 @@ export default {
         "companyName": this.model_company_name,
         "address": this.model_company_address
       }
-      axios.post(`${this.global_hostname}/api/SupplierInformation/`,payload,this.config)
-      .then(res => {
+      await axios.post(`${this.global_hostname}/api/SupplierInformation/`,payload,this.config)
+      .then(async res => {
         console.log(res)
        
         this.$q.notify({ //put dollor sign(q)
@@ -640,8 +640,8 @@ export default {
           position: 'bottom', // 'top', 'left', 'bottom-left' etc.
         })
     
-        this.get_supplier_information()
-      this.get_supplier_products()
+        await this.get_supplier_information()
+      await this.get_supplier_products()
 
       })
       .catch(err => {
@@ -657,18 +657,18 @@ export default {
                 item.totolPrice = parseFloat(item.quantity) * parseFloat(item.price)
                 item.unit =  data.filter((el)=>(el.productName == info_temp))[0].unit 
         },
-    event_change_status(status,temp){
+  async   event_change_status(status,temp){
       var payload = {
         
         "supplier": temp.supplier,
         "preparedBy": temp.preparedBy,
         "status": status,
       }
-      axios.put(`${this.global_hostname}/api/Supplies/${temp.id}/`,payload,this.config)
-      .then(res => {
+     await axios.put(`${this.global_hostname}/api/Supplies/${temp.id}/`,payload,this.config)
+      .then(async res => {
         console.log(res)
-         this.action_get_supplies()
-      this.action_get_suppliesItems()
+        await  this.action_get_supplies()
+     await  this.action_get_suppliesItems()
       this.$q.notify({ //put dollor sign(q)
          message: `Supply Status is Successfully Updated!`,
          timeout: 3000, // in milliseconds; 0 means no timeout
@@ -715,9 +715,9 @@ export default {
       this.dialog_view_supplies = true
 
     },
-    postInfo(payload){
+    async postInfo(payload){
 
-      axios.post(`${this.global_hostname}/api/SupplyItems/`,payload,this.config)
+     await  axios.post(`${this.global_hostname}/api/SupplyItems/`,payload,this.config)
         .then(res => {
           console.log(res)
 
@@ -730,7 +730,7 @@ export default {
         
 
     },
-    post_items(id){
+   async post_items(id){
       var data = this.supplies_instance
       for (let index = 0; index < data.length; index++) {
         const element = data[index];
@@ -753,23 +753,23 @@ export default {
             "totolPrice": element.totolPrice,
             "productName": element.productName,
         }
-        this.postInfo(payload)
-        if (index == data.length - 1) {
-           this.$q.notify({ //put dollor sign(q)
+        await this.postInfo(payload)
+          if (index == data.length - 1) {
+            this.$q.notify({ //put dollor sign(q)
                              message: ` ${(index+1)} Items Successfully Save!`,
                              timeout: 3000, // in milliseconds; 0 means no timeout
                             color: 'orange',
                             textColor: 'white', // if default 'white' doesn't fit
                             icon: 'check', //or  avatar: 'statics/boy-avatar.png',
                             position: 'bottom', // 'top', 'left', 'bottom-left' etc.
-                        })
+                                })
 
-    this.mutation_clear_supplies()
+            this.mutation_clear_supplies()
 
-    this.action_get_supplies()
-      this.action_get_suppliesItems()
-        this.get_supplier_information()
-      this.get_supplier_products()
+            this.action_get_supplies()
+             this.action_get_suppliesItems()
+              this.get_supplier_information()
+              this.get_supplier_products()
 
 
 
@@ -780,7 +780,7 @@ export default {
       }
 
     },
-    save_supplies(){
+   async save_supplies(){
       
                   if (this.model_supplier.length <= 0) {
                       alert('Please Enter Supplier!')
@@ -800,7 +800,7 @@ export default {
         "preparedBy": this.model_preparedBy,
         "status": this.model_paid,
       }
-      axios.post(`${this.global_hostname}/api/Supplies/`,payload,this.config)
+      await axios.post(`${this.global_hostname}/api/Supplies/`,payload,this.config)
       .then(res => {
         console.log(res)
         this.post_items(res.data.id)

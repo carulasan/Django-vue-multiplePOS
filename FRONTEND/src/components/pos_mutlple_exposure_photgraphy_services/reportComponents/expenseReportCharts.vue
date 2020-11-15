@@ -23,11 +23,11 @@ export default {
         }
     },
     methods : {
-        search_year(model_year){
+      async   search_year(model_year){
 
                var month =  ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun','Jul','Aug','Sep','Oct','Nov','Dec']
         var lastyear = model_year
-        var allEarnedByYear = this.get_expense_information.filter((el)=>(new Date(el.date_created).getFullYear()  == lastyear))
+        var allEarnedByYear = await this.get_expense_information.filter((el)=>(new Date(el.date_created).getFullYear()  == lastyear))
        var earnedbyMonth = []
        var total_permonth = 1
        for (let index = 0; index < month.length; index++) {
@@ -102,9 +102,9 @@ export default {
 
         },
     },
-    mounted (){
-        var yearstart  = new Date(this.get_expense_information[0].date_created).getFullYear() 
-        var yearend  = new Date(this.get_expense_information[this.get_expense_information.length - 1].date_created).getFullYear()
+   async  mounted (){
+        var yearstart  = await new Date(this.get_expense_information[0].date_created).getFullYear() 
+        var yearend  = await new Date(this.get_expense_information[this.get_expense_information.length - 1].date_created).getFullYear()
        
         var arrayYear = []
         for (let year = yearstart; year <= yearend; year++) {
@@ -114,12 +114,12 @@ export default {
         this.year_option  = arrayYear
         var month =  ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun','Jul','Aug','Sep','Oct','Nov','Dec']
         var lastyear = arrayYear[arrayYear.length - 1]
-        var allEarnedByYear = this.get_expense_information.filter((el)=>(new Date(el.date_created).getFullYear()  == lastyear))
+        var allEarnedByYear = await this.get_expense_information.filter((el)=>(new Date(el.date_created).getFullYear()  == lastyear))
        var earnedbyMonth = []
        var total_permonth = 1
        for (let index = 0; index < month.length; index++) {
             const element = month[index];
-            var bymonth = allEarnedByYear.filter((el)=>( month[new Date(el.date_created).getMonth() ] == element ))
+            var bymonth = await allEarnedByYear.filter((el)=>( month[new Date(el.date_created).getMonth() ] == element ))
             bymonth.forEach(element => {
                 total_permonth = total_permonth + parseFloat(element.ammount)
             });

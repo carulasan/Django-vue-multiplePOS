@@ -175,6 +175,7 @@ const mutations = {
       state.instanceUserAccessLevel = payload 
     },
     mutate_token(state, payload){
+   
       state.token = payload 
       state.config.headers = {Authorization : `Bearer ${payload.access}`}
     },

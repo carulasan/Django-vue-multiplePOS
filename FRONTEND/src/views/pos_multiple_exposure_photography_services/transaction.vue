@@ -123,7 +123,7 @@ export default {
       'mutate_subtotal', //also supports payload `this.nameOfMutation(amount)` 
     ]),
    
-    event_add_to_customer_order(item,categoryName){
+    async event_add_to_customer_order(item,categoryName){
       var price = 0
         if (parseFloat(item.price) <=0) {
                     var itemName = prompt("Please enter Item/Product Name: ", '');
@@ -164,7 +164,7 @@ export default {
         }else{
           price = item.price
         }
-       console.log(categoryName)
+     
        
 
        var payload = {
@@ -184,7 +184,7 @@ export default {
         payload.totalAmmount = parseFloat(payload.price) * parseInt(payload.quantity)
 
        
-        this.customerOrder.push(payload)
+        await this.customerOrder.push(payload)
         this.$q.notify({ //put dollor sign(q)
            message: `Successfully Added to Customer Cart!`,
            timeout: 1000, // in milliseconds; 0 means no timeout
@@ -194,13 +194,11 @@ export default {
           position: 'top-left', // 'top', 'left', 'bottom-left' etc.
         })
         
-      this.mutate_subtotal()
+        await  this.mutate_subtotal()
     },
   },
   mounted() {
-     setTimeout(() => {
-        console.log(this.categoryAndProduct)
-      }, 2000);
+     
       
   },
 };

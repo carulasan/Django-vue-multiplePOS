@@ -32,7 +32,7 @@ export default {
         }
     },
     methods : {
-        search_year(model_year){
+      async  search_year(model_year){
 
             if (model_year.length <= 0) {
                 alert('Please Select a year')
@@ -43,9 +43,9 @@ export default {
            
 
       //getNetIncome
-     var expense = this.expensesListItems.filter((el)=> (new Date(el.date_created).getFullYear()  == lastyear) )
-      var order = this.orderList.filter((el)=> (new Date(el.date_created).getFullYear()  == lastyear) )
-      var suplies =  this.suppliesListItem.filter((el)=> (new Date(el.date_created).getFullYear()  == lastyear) )
+     var expense = await this.expensesListItems.filter((el)=> (new Date(el.date_created).getFullYear()  == lastyear) )
+      var order = await this.orderList.filter((el)=> (new Date(el.date_created).getFullYear()  == lastyear) )
+      var suplies =  await this.suppliesListItem.filter((el)=> (new Date(el.date_created).getFullYear()  == lastyear) )
     
 
 
@@ -68,8 +68,8 @@ export default {
        var totalEarnedOrder = 0
        for (let index = 0; index < month.length; index++) {
             const element = month[index];
-            var bymonth_order = order.filter((el)=>( month[new Date(el.date_created).getMonth() ] == element ))
-            bymonth_order.forEach(element => {
+            var bymonth_order =  await order.filter((el)=>( month[new Date(el.date_created).getMonth() ] == element ))
+            await   bymonth_order.forEach(element => {
                 totalEarnedOrder = totalEarnedOrder + parseFloat(element.totalAmmount)
             });
             
@@ -81,8 +81,8 @@ export default {
        var totalEarnedsuplies = 0
        for (let index = 0; index < month.length; index++) {
             const element = month[index];
-            var bymonth_suplies = suplies.filter((el)=>( month[new Date(el.date_created).getMonth() ] == element ))
-            bymonth_suplies.forEach(element => {
+            var bymonth_suplies = await suplies.filter((el)=>( month[new Date(el.date_created).getMonth() ] == element ))
+            await bymonth_suplies.forEach(element => {
                 totalEarnedsuplies = totalEarnedsuplies + parseFloat(element.totolPrice)
             });
             
@@ -155,7 +155,7 @@ export default {
 
         },
     },
-    mounted (){
+    async mounted (){
         var yearstart  = new Date(this.orderList[0].date_created).getFullYear() 
         var yearend  = new Date(this.orderList[this.orderList.length - 1].date_created).getFullYear()
        
@@ -171,9 +171,9 @@ export default {
         
      
       //getNetIncome
-     var expense = this.expensesListItems.filter((el)=> (new Date(el.date_created).getFullYear()  == lastyear) )
-      var order = this.orderList.filter((el)=> (new Date(el.date_created).getFullYear()  == lastyear) )
-      var suplies =  this.suppliesListItem.filter((el)=> (new Date(el.date_created).getFullYear()  == lastyear) )
+     var expense = await this.expensesListItems.filter((el)=> (new Date(el.date_created).getFullYear()  == lastyear) )
+      var order = await this.orderList.filter((el)=> (new Date(el.date_created).getFullYear()  == lastyear) )
+      var suplies = await  this.suppliesListItem.filter((el)=> (new Date(el.date_created).getFullYear()  == lastyear) )
     
 
 
@@ -196,8 +196,8 @@ export default {
        var totalEarnedOrder = 0
        for (let index = 0; index < month.length; index++) {
             const element = month[index];
-            var bymonth = order.filter((el)=>( month[new Date(el.date_created).getMonth() ] == element ))
-            bymonth.forEach(element => {
+            var bymonth = await order.filter((el)=>( month[new Date(el.date_created).getMonth() ] == element ))
+            await bymonth.forEach(element => {
                 totalEarnedOrder = totalEarnedOrder + parseFloat(element.totalAmmount)
             });
             
@@ -209,8 +209,8 @@ export default {
        var totalEarnedsuplies = 0
        for (let index = 0; index < month.length; index++) {
             const element = month[index];
-            var bymonth = suplies.filter((el)=>( month[new Date(el.date_created).getMonth() ] == element ))
-            bymonth.forEach(element => {
+            var bymonth = await suplies.filter((el)=>( month[new Date(el.date_created).getMonth() ] == element ))
+           await  bymonth.forEach(element => {
                 totalEarnedsuplies = totalEarnedsuplies + parseFloat(element.totolPrice)
             });
             

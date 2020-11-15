@@ -404,22 +404,26 @@ export default {
   },
   
 
-  beforeMount() {
+  async beforeMount() {
+
       if (this.token.refresh.length <= 0) {
             this.$router.push('/')
-      }
-      this.actions_get_access_level()
-        this.get_users()
-    this.action_getCategory();
-    this.action_getProduct();
-    this.action_getImages();
-    this.action_get_customer()
-    this.action_get_orders()
-    this.action_get_expenses()
-      this.action_get_supplies()
-      this.action_get_suppliesItems()
+      }else{
+         await this.actions_get_access_level()
+       await  this.get_users()
+     await this.action_getCategory();
+    await this.action_getProduct();
+    await this.action_getImages();
+     await this.action_get_customer()
+    await this.action_get_orders()
+    await this.action_get_expenses()
+      await this.action_get_supplies()
+     await this.action_get_suppliesItems()
       
-      this.actions_get_user_logs()
+     await this.actions_get_user_logs()
+     
+      }
+     
     
     
      

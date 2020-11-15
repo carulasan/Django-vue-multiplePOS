@@ -18,10 +18,8 @@
                             <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
                                  <pendingTable />
                             </div>
-                            <div  class="col-xs-12 col-sm-12 col-md-8 col-lg-8" style="margin:auto;">
-                                    <totalearnedChart />
-                                    </div>
-                                    <div  class="col-xs-12 col-sm-12 col-md-4 col-lg-4" style="margin:auto; ">
+                            
+                                    <div  class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="margin:auto; ">
                                             <recent /> 
                                     </div>
                         </div>
@@ -34,7 +32,7 @@
 </template>
 <script>
 import labelcomponent from '../../components/pos_mutlple_exposure_photgraphy_services/dashboard_component/label_component.vue'
-import totalearnedChart from '../../components/pos_mutlple_exposure_photgraphy_services/dashboard_component/totalearnedChart.vue'
+// import totalearnedChart from '../../components/pos_mutlple_exposure_photgraphy_services/dashboard_component/totalearnedChart.vue'
 import pendingTable from "../../components/pos_mutlple_exposure_photgraphy_services/pending/pendingTable.vue"
 import recent from  "../../components/pos_mutlple_exposure_photgraphy_services/dashboard_component/recentActivities.vue"
 
@@ -45,7 +43,7 @@ export default {
     name: "dashboard",
     components:{
     labelcomponent,
-    totalearnedChart,
+    // totalearnedChart,
     pendingTable,
     recent,
     

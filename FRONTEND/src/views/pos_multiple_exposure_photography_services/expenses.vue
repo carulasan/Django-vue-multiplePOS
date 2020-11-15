@@ -268,10 +268,10 @@ export default {
             'get_expense_keyword'
 
         ]),
-        event_remove_keyword_info(id){
+       async  event_remove_keyword_info(id){
             
-            axios.delete(`${this.global_hostname}/api/ExpenseKeyword/${id}/`,this.config)
-            .then(res => {
+          await  axios.delete(`${this.global_hostname}/api/ExpenseKeyword/${id}/`,this.config)
+            .then( res => {
                 console.log(res)
                   this.$q.notify({ //put dollor sign(q)
                              message: `Successfully Deleted!`,
@@ -281,7 +281,7 @@ export default {
                             icon: 'check', //or  avatar: 'statics/boy-avatar.png',
                             position: 'top', // 'top', 'left', 'bottom-left' etc.
                         })
-                        this.get_expense_keyword()
+                         this.get_expense_keyword()
             })
             .catch(err => {
                 console.error(err); 
@@ -296,13 +296,13 @@ export default {
             })
         },
         event_save_expense_keyword(keyword_name){
-            console.log(keyword_name)
+           
                 
                 var payload = {
                     'keyword' : keyword_name
                 }
                 axios.post(`${this.global_hostname}/api/ExpenseKeyword/`,payload,this.config)
-                .then(res => {
+                .then(async res => {
                     console.log(res)
                        this.$q.notify({ //put dollor sign(q)
                              message: `Successfully Save!`,
@@ -312,7 +312,7 @@ export default {
                             icon: 'check', //or  avatar: 'statics/boy-avatar.png',
                             position: 'bottom', // 'top', 'left', 'bottom-left' etc.
                         })
-                        this.get_expense_keyword()
+                        await this.get_expense_keyword()
                 })
                 .catch(err => {
                     console.error(err); 
@@ -326,8 +326,8 @@ export default {
                         })
                 })
         },
-        post_save_items(payload){
-            axios.post(`${this.global_hostname}/api/ExpensesItems/`,payload,this.config)
+       async post_save_items(payload){
+            await axios.post(`${this.global_hostname}/api/ExpensesItems/`,payload,this.config)
             .then(res => {
                 console.log(res)
             })
@@ -335,7 +335,7 @@ export default {
                 console.error(err); 
             })
         },
-        post_items(id){
+        async post_items(id){
             var data = this.expense_object
             for (let index = 0; index < data.length; index++) {
                 const element = data[index];
@@ -348,7 +348,7 @@ export default {
                             icon: 'check', //or  avatar: 'statics/boy-avatar.png',
                             position: 'bottom', // 'top', 'left', 'bottom-left' etc.
                         })
-                         this.action_get_expenses()
+                        await  this.action_get_expenses()
                        
                         this.dialog_view_items = false
                         this.dialog_preparedby = false
@@ -362,7 +362,7 @@ export default {
                     "description": element.description,
                     "ammount":element.ammount,
                 }
-                this.post_save_items(payload)
+                await this.post_save_items(payload)
                 if (index == data.length - 1) {
                         this.$q.notify({ //put dollor sign(q)
                              message: ` ${(index+1)} Items Successfully Save!`,
@@ -372,12 +372,12 @@ export default {
                             icon: 'check', //or  avatar: 'statics/boy-avatar.png',
                             position: 'bottom', // 'top', 'left', 'bottom-left' etc.
                         })
-                         setTimeout(() => {
+                         setTimeout( async () => {
                              
                              
                              
                              
-                             this.action_get_expenses()
+                           await  this.action_get_expenses()
                       
                         this.dialog_view_items = false
                         this.dialog_preparedby = false
@@ -390,16 +390,16 @@ export default {
                 
             }
         },
-        event_save_expense(){
+      async  event_save_expense(){
             this.$q.loading.show()
             var payload = {
                 "preparedBy": this.instance[0].first_name,
             }
-            axios.post(`${this.global_hostname}/api/ExpensesInstance/`,payload,this.config)
-            .then(res => {
+            await axios.post(`${this.global_hostname}/api/ExpensesInstance/`,payload,this.config)
+            .then(async res => {
                 console.log(res)
                 var instance_id = res.data.id
-                this.post_items(instance_id)
+                await this.post_items(instance_id)
             })
             .catch(err => {
                 console.error(err); 
