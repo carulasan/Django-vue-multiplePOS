@@ -232,6 +232,7 @@ const getters = {
            data.push(element.keyword)
          } )
 
+        
          return data
        },
        gettters_admin : state =>{
@@ -316,7 +317,24 @@ const getters = {
           total = total + parseFloat(element.totolPrice)
           });
           return total
-        }
+        },
+        getters_today_transaction(state){
+          let temp_customer =  state.customerList.filter((element) => ( new Date(element.date_created).toISOString().substr(0,10) == new Date().toISOString().substr(0,10) ))
+          let temp_data = []
+            temp_customer.forEach(element => {
+              
+               element.orderList = state.orderList.filter(el => element.url == el.customerOrder)
+                temp_data.push(element)
+              });
+              
+        
+            
+          // state.customerDepositList
+          
+
+            return temp_customer
+
+        },
       
      
        

@@ -259,7 +259,8 @@ export default {
             }
           await  this.save_orders_loops(payload)
             if (index == order_object.length - 1) {
-                
+                  this.$q.loading.hide()
+                   this.dialog_print_reciept = true
                       await     this.action_get_customer()
     await this.action_getCategory();
    await  this.action_getProduct();
@@ -284,8 +285,8 @@ export default {
                 this.customerOrder = []
            
 
-                  this.dialog_print_reciept = true
-                this.$q.loading.hide()
+                 
+               
 
                 
             }
@@ -329,11 +330,12 @@ export default {
 
                 await  axios.post(`${this.global_hostname}/api/customer/`,payload,this.config)
                 .then(async (res) => {
-                  console.log(res)
-                   
+            
+                     
                    await this.mutate_reciept_information({'reciept_id' :res.data.id,'global_preparedby' : this.instance[0].first_name, 'customerOrder' :  this.customerOrder})
                     
                     await this.save_orders(res.data.id)
+                    
                 })
                 .catch(err => {
                   console.error(err); 

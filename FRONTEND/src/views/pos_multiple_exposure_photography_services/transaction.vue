@@ -81,6 +81,15 @@
          </div>
       </div>
     </div>
+   
+      <div class="row">
+           <div class="col-xs-12 col-sm-12 col-md-12">
+            <!-- recent transaction component -->
+             <todayTransaction />
+          </div>
+      </div>
+      
+   
   </div>
 </template>
 <script>
@@ -88,7 +97,7 @@ import { mapState, mapGetters } from "vuex";
 
 import customerOrder from "../../components/pos_mutlple_exposure_photgraphy_services/customerOrder.vue";
 
-
+import  todayTransaction from "../../components/pos_mutlple_exposure_photgraphy_services/transaction/transaction.vue"
 
 import { mapMutations } from 'vuex';
 
@@ -97,7 +106,7 @@ import { mapMutations } from 'vuex';
 export default {
   name: "Home",
   components: {
-   
+    todayTransaction ,
     customerOrder,
   },
   computed: {
