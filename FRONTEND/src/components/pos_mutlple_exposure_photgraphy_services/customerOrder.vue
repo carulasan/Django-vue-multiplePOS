@@ -259,6 +259,7 @@ export default {
             }
           await  this.save_orders_loops(payload)
             if (index == order_object.length - 1) {
+              this.customerOrder = []
                   this.$q.loading.hide()
                    this.dialog_print_reciept = true
                       await     this.action_get_customer()
@@ -282,7 +283,7 @@ export default {
                 })
                 this.dialog_preparedby = false
 
-                this.customerOrder = []
+                
            
 
                  
